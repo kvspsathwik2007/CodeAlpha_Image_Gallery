@@ -122,5 +122,3 @@ Task 1 — Image Gallery Build a responsive, interactive image gallery using HTM
 📄 License
 This project is open for educational and portfolio purposes.
 Images are sourced from Unsplash and subject to the Unsplash License.
-
-Made with ❤️ · PixelVault · CodeAlpha Internship
