@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<!--
+  File: index.html
+  Project: PixelVault – Image Gallery
+  Description: Main HTML structure for the PixelVault image gallery web application.
+  CodeAlpha Frontend Development Internship – Task 1
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="PixelVault – A modern, responsive image gallery with lightbox, category filtering and smooth transitions. Built for CodeAlpha Frontend Internship Task 1." />
+  <meta name="keywords" content="image gallery, lightbox, photography, nature, travel, animals, architecture" />
+  <meta name="author" content="PixelVault" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="PixelVault – Image Gallery" />
+  <meta property="og:description" content="Explore curated moments through an elegant, interactive image gallery." />
+  <meta property="og:type" content="website" />
+  <title>PixelVault – Image Gallery</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500&display=swap"
+    rel="stylesheet" />
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="nav-container">
+      <a href="#home" class="nav-brand" aria-label="PixelVault – Home">
+        <span class="brand-icon" aria-hidden="true">&#9670;</span>
+        <span class="brand-text">PixelVault</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false"
+        aria-controls="navMenu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <nav class="nav-menu" id="navMenu" role="navigation" aria-label="Main navigation">
+        <ul class="nav-list" role="list">
+          <li><a href="#home" class="nav-link active" aria-current="page">Home</a></li>
+          <li><a href="#gallery" class="nav-link">Gallery</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="hero-background" aria-hidden="true">
+        <div class="hero-gradient-orb orb-1"></div>
+        <div class="hero-gradient-orb orb-2"></div>
+        <div class="hero-gradient-orb orb-3"></div>
+        <div class="hero-grid-lines"></div>
+      </div>
+      <div class="hero-content">
+        <span class="hero-badge" aria-label="Section badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Curated Visual Experience
+        </span>
+        <h1 class="hero-title" id="hero-heading">
+          Explore the
+          <span class="hero-title-accent">Visual World</span>
+        </h1>
+        <p class="hero-description">
+          A curated collection of stunning imagery spanning nature, travel, wildlife, and architecture.
+          Discover beauty in every frame, meticulously organized and beautifully presented.
+        </p>
+        <div class="hero-actions">
+          <a href="#gallery" class="btn btn-primary" id="exploreBtn">
+            <span>Explore Gallery</span>
+            <span class="btn-icon" aria-hidden="true">&#8595;</span>
+          </a>
+          <a href="#about" class="btn btn-secondary">Learn More</a>
+        </div>
+        <div class="hero-stats" aria-label="Gallery statistics">
+          <div class="stat-item">
+            <span class="stat-number">12+</span>
+            <span class="stat-label">Curated Images</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <span class="stat-number">4</span>
+            <span class="stat-label">Categories</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Responsive</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-indicator" aria-hidden="true">
+        <span class="scroll-text">Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-heading">
+      <div class="section-container">
+        <!-- Section Header -->
+        <div class="section-header">
+          <span class="section-tag">Portfolio</span>
+          <h2 class="section-title" id="gallery-heading">Discover Our Gallery</h2>
+          <p class="section-subtitle">
+            Explore curated moments through different categories — each image telling its own unique story.
+          </p>
+        </div>
+        <!-- Category Filter -->
+        <div class="filter-container" role="group" aria-label="Filter gallery by category">
+          <button class="filter-btn active" data-filter="all" aria-pressed="true">
+            <span class="filter-btn-icon" aria-hidden="true">&#10064;</span>
+            All
+          </button>
+          <button class="filter-btn" data-filter="nature" aria-pressed="false">
+            <span class="filter-btn-icon" aria-hidden="true">&#127807;</span>
+            Nature
+          </button>
+          <button class="filter-btn" data-filter="travel" aria-pressed="false">
+            <span class="filter-btn-icon" aria-hidden="true">&#9992;</span>
+            Travel
+          </button>
+          <button class="filter-btn" data-filter="animals" aria-pressed="false">
+            <span class="filter-btn-icon" aria-hidden="true">&#128062;</span>
+            Animals
+          </button>
+          <button class="filter-btn" data-filter="architecture" aria-pressed="false">
+            <span class="filter-btn-icon" aria-hidden="true">&#127963;</span>
+            Architecture
+          </button>
+        </div>
+        <!-- Gallery Results Info -->
+        <div class="gallery-info" aria-live="polite" aria-atomic="true">
+          <span id="galleryCount" class="gallery-count"></span>
+        </div>
+        <!-- Image Grid -->
+        <div class="gallery-grid" id="galleryGrid" role="list" aria-label="Image gallery">
+          <!-- Cards dynamically rendered by JavaScript -->
+        </div>
+        <!-- Empty State (shown when no results) -->
+        <div class="empty-state" id="emptyState" hidden aria-live="polite">
+          <span class="empty-icon" aria-hidden="true">&#128247;</span>
+          <p class="empty-title">No images found</p>
+          <p class="empty-message">Try selecting a different category.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about" aria-labelledby="about-heading">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">About</span>
+          <h2 class="section-title" id="about-heading">About PixelVault</h2>
+          <p class="section-subtitle">
+            PixelVault is a responsive image gallery crafted with pure HTML, CSS and JavaScript —
+            no frameworks, no dependencies, just clean modern code.
+          </p>
+        </div>
+        <!-- Feature Cards -->
+        <div class="features-grid" role="list">
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">
+              <span>&#128241;</span>
+            </div>
+            <h3 class="feature-title">Responsive Design</h3>
+            <p class="feature-description">
+              Seamlessly adapts from 320px mobile screens to large desktop displays using modern CSS Grid,
+              Flexbox, and fluid breakpoints — ensuring a flawless experience on every device.
+            </p>
+          </article>
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">
+              <span>&#128065;</span>
+            </div>
+            <h3 class="feature-title">Interactive Lightbox</h3>
+            <p class="feature-description">
+              Click any image to open an immersive full-screen lightbox with Previous/Next navigation,
+              keyboard support, image counter, and smooth transitions — no libraries needed.
+            </p>
+          </article>
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">
+              <span>&#127914;</span>
+            </div>
+            <h3 class="feature-title">Category Filtering</h3>
+            <p class="feature-description">
+              Instantly filter images by category — Nature, Travel, Animals, or Architecture — with
+              smooth animated transitions and an active state indicator for clear visual feedback.
+            </p>
+          </article>
+        </div>
+        <!-- Tech Stack -->
+        <div class="tech-stack" aria-label="Technologies used">
+          <span class="tech-label">Built with:</span>
+          <div class="tech-badges">
+            <span class="tech-badge">HTML5</span>
+            <span class="tech-badge">CSS3</span>
+            <span class="tech-badge">JavaScript</span>
+            <span class="tech-badge">CSS Grid</span>
+            <span class="tech-badge">Flexbox</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#home" class="footer-logo" aria-label="PixelVault – Back to top">
+          <span class="brand-icon" aria-hidden="true">&#9670;</span>
+          <span>PixelVault</span>
+        </a>
+        <p class="footer-tagline">Capturing the world, one frame at a time.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home" class="footer-link">Home</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="#gallery" class="footer-link">Gallery</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="#about" class="footer-link">About</a>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; <span id="footerYear"></span> PixelVault. Built as part of the
+          <strong>CodeAlpha Frontend Development Internship</strong>.
+        </p>
+      </div>
+    </div>
+  </footer>
+  <!-- ===================== LIGHTBOX MODAL ===================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox viewer"
+    aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightboxBackdrop" aria-hidden="true"></div>
+    <div class="lightbox-container">
+      <!-- Close Button -->
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <!-- Image Counter -->
+      <div class="lightbox-counter" id="lightboxCounter" aria-live="polite" aria-atomic="true"></div>
+      <!-- Image Area -->
+      <div class="lightbox-image-wrapper">
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">
+          <span aria-hidden="true">&#8249;</span>
+        </button>
+        <figure class="lightbox-figure">
+          <div class="lightbox-img-container">
+            <div class="lightbox-spinner" id="lightboxSpinner" aria-label="Loading image" role="status">
+              <div class="spinner-ring"></div>
+            </div>
+            <img class="lightbox-img" id="lightboxImg" src="" alt="" loading="eager" />
+          </div>
+          <figcaption class="lightbox-caption">
+            <span class="lightbox-category" id="lightboxCategory"></span>
+            <h3 class="lightbox-title" id="lightboxTitle"></h3>
+          </figcaption>
+        </figure>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">
+          <span aria-hidden="true">&#8250;</span>
+        </button>
+      </div>
+      <!-- Thumbnail Strip -->
+      <div class="lightbox-thumbnails" id="lightboxThumbnails" aria-label="Image thumbnails" role="list"></div>
+    </div>
+  </div>
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
